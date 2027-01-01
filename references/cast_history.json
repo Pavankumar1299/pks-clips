@@ -1,0 +1,19 @@
+{
+  "note": "Track every cast outfit, hat/hair, and palette used in completed shorts so future videos NEVER recycle the same characters.",
+  "films": [
+    { "film": "bridge-gaps-short", "casts": ["overalls+straw (red/blue)", "suit+tophat (navy/purple sash)", "uniform+helmet (grey/teal)"] },
+    { "film": "brick-window-short", "casts": ["shopkeeper teal apron", "kid red shirt + blue cap", "rival green sweater + grey cap"] },
+    { "film": "frozen-orchard-short", "casts": ["overalls+straw (red plaid)", "coat+bowler (olive/red sash)", "stripes+beanie (teal/purple)"] },
+    { "film": "rotor-ship-short", "casts": ["coat+bowler (navy/gold)", "coat+bowler (crimson/gold)", "stripes+beanie (teal/red)", "overalls+beanie (mustard)"] },
+    { "film": "goose-hotel-short", "casts": ["coat+bowler (navy/red)", "coat+bowler (burgundy/gold)", "stripes+beanie (navy/purple)", "overalls+beanie (teal)", "overalls+beanie (orange/red)", "recolored coat tourists (DO NOT REPEAT)"] },
+    { "film": "desert-vending-short", "casts": ["hoodie+cap+glasses (teal/cream)", "vest+pompadour+mustache (tan leather)", "scarf_sweater+bun (rust/mustard)", "suit+cap+glasses (slate/red tie)", "tunic+bun (olive/tan)", "apron+chef+mustache (tomato/cream)", "overalls+bowler (red/denim)", "stripes+beanie (teal/gold)"] }
+  ],
+  "next_video_fresh_combos": [
+    "suit (navy/plum) + tophat + cane",
+    "apron (navy/leather) + straw hat + mustache",
+    "tunic (burgundy/cream) + pompadour + glasses",
+    "scarf_sweater (forest/amber) + bowler + mustache",
+    "hoodie (ochre/slate) + hair bun",
+    "vest (charcoal/crimson) + beanie + glasses"
+  ]
+}
