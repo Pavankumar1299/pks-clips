@@ -6,22 +6,16 @@ A free skill for Claude Code that makes vertical animated shorts entirely in cod
 
 No image or video generator. Claude writes a three.js scene, headless Chrome renders it frame by frame, and Python composes the score and the sounds for each film.
 
-## Examples
-Click a picture to watch the film with sound.
-
-| Drive straight up (9 s) | Look inside you (10 s) |
+## Reference Style Sheets (from `references/ref_videos/`)
+| Cast & Characters | Macro Hands & Grips |
 |:---:|:---:|
-| [![A car drives up a vertical road into space](docs/moon-road.gif)](https://cdn.jsdelivr.net/gh/ViktorElenich/comic-print-short@main/docs/moon-road-demo.mp4) | [![A glass body: heart, vein, lungs, brain](docs/look-inside.gif)](https://cdn.jsdelivr.net/gh/ViktorElenich/comic-print-short@main/docs/look-inside-demo.mp4) |
-| A road bends up into the sky, past the Earth, to the Moon. The driver's beard grows on the way.<br>Code: [`scenes/moonroad`](scenes/moonroad) | Muscles turn to glass, the camera dives to the heart, rides a vein, then visits the lungs and the brain.<br>Code: [`scenes/inside`](scenes/inside) |
+| ![Rick-style cast archetypes](docs/heroes.jpg) | ![Macro hand & prop contact](docs/detail.jpg) |
+| **3D Worlds & Environments** | **Mood, Lighting & VFX** |
+| ![Worlds](docs/worlds.jpg) | ![Lighting & VFX](docs/rich.jpg) |
 
-| Rain on a bookshop (6 s, silent) | A boat in a storm (5 s, silent) |
-|:---:|:---:|
-| [![A dry street gets wet: puddles, a fogged window, neon](docs/rain.gif)](https://cdn.jsdelivr.net/gh/ViktorElenich/comic-print-short@main/docs/rain-demo.mp4) | [![A grey model turns into a ship at sea](docs/storm.gif)](https://cdn.jsdelivr.net/gh/ViktorElenich/comic-print-short@main/docs/storm-demo.mp4) |
-| The stone darkens, puddles fill and mirror the window, the glass fogs up.<br>Code: [`scenes/_rich/books-trial.html`](scenes/_rich/books-trial.html) | Texture, water, foam, lamps and rain switch on one after another. There is a flash of lightning near the end.<br>Code: [`scenes/_rich/trial.html`](scenes/_rich/trial.html) |
+**Railroad pacing reference:** [docs/rail-frames.jpg](docs/rail-frames.jpg) · **12 full-res key frames:** [`references/frames/`](references/frames)
 
-The first two use the free local voice, and each has its own score and sound effects written in Python. The facts and their sources are at the top of each `script.txt`. To make your own, say something like *"Make a 10-second comic-print short about what happens inside a volcano."*
-
-**Longer films:** [the container of toys that fell into the sea](https://cdn.jsdelivr.net/gh/ViktorElenich/comic-print-short@main/docs/spill-demo.mp4) (37 s, free local voice) · [the steam engines that drank at full speed](https://cdn.jsdelivr.net/gh/ViktorElenich/comic-print-short@main/docs/rail-demo.mp4) (62 s)
+*Note on `models/files/`:* Not tracked in Git (`.gitignore`) because the local cache exceeds 1.1 GB (including 50–91 MB binary assets). Reuse your local `models/files/` cache or fetch free CC0 models from Poly Haven / `models/catalog.json` (see [`references/MODEL_SOURCING_POLICY.md`](references/MODEL_SOURCING_POLICY.md)).
 
 ## First film in 15 minutes
 
@@ -52,18 +46,12 @@ Fifteen minutes gets you a moving draft with a voice. A finished film with its o
    ```
 5. **Hand it to Claude Code:** *"Finish the film in scenes/jar: build the world, the acting and the score."* Or skip steps 2-4 and just say *"Make a comic-print short about why honey never spoils."*
 
-## Heroes
-![Heroes](docs/heroes.jpg)
+## Characters (`engine/kit/winklore/ik_bean.js` — Locked Default)
+![Rick-style cast reference](docs/heroes.jpg)
 
-Every hero is drawn in code and redrawn on every frame: 34 hair and hat types, 21 outfits, 7 builds, patterns, beards, glasses, and hands with fingers that point, pinch, grip a mug or make a fist. They blink, breathe, walk, run, cough, clap, slip and laugh, and their mouths follow the sound of the voice. In a beat sheet a hero is one line, from scratch or starting from one of 27 ready ones:
-```
-hero mia: kid, beanie, hoodie, skin #f2c49b, hoodie #ffd23c
-hero tom: like mechanic, hoodie #2a6a4a
-```
+Default characters use `ik_bean.js`: 3D swept bean torsos, 2-bone IK limbs (auto anti-X-leg hip-lane guard + `floorY` clamp + auto back-view anti-moonwalk), 9 cylinder-wrapped outfits, eye-clear 3D lathed hats (`<= 0.43π`), `glasses`, `mustache`, 4-step purple/red anger (`#A464D0` / `#E85850` + `headScale: 1.08` + `mouth: 'grit'`), `walkPose3D('front'|'side'|'back')`, `gulpPose()`, `photoPose()`, and `snapHold()`.
 
-**They touch things properly.** Grips, seats and car cabins are measured from the 3D model itself, so a hand closes around the handle and a driver fits under the roof. Heroes take the light of the scene, wear real cloth (relief from CC0 scans) and swing, lift, throw and catch with weight.
-
-![Six heroes in real cloth with combed hair](docs/detail.jpg)
+![Macro hands & prop contact reference](docs/detail.jpg)
 
 ## Worlds
 ![Worlds](docs/worlds.jpg)
@@ -80,8 +68,8 @@ One line in the beat sheet, `world: street`, and the heroes stand in a built set
 | `space` | moon craters with scanned rocks, a lunar module, Earth, a ringed planet, three rockets to launch |
 | `body` | an écorché figure whose muscles turn to glass: real skeleton, beating heart, breathing lungs, liver, gut, kidneys, brain |
 
-## Water, glass and rain
-![A bookshop in the rain, a hero under an umbrella, a boat in a storm, the same storm in a bottle](docs/rich.jpg)
+## Mood, Lighting & VFX
+![Mood, lighting & VFX reference](docs/rich.jpg)
 
 `film({ rich: true })` turns on the rich look, and `new_film.py` writes it into every new film. You get water you can look into, thick glass, scanned wood and stone, light that things throw on each other, and rain that shows on what it hits: puddles with a mirror, rings, splashes, a fogged window you can draw on, wet cloth.
 
