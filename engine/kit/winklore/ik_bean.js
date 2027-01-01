@@ -425,23 +425,49 @@ export function buildIKBean(style, pose, camPos, lightDir, scaleD = 0.56) {
   root.add(new THREE.Mesh(beanGeo(jt, 0, style.width ?? 1, null), paintMat({ map: clothTex, shade: [0.76, 0.72, 0.84], rim: 0.14, sheen: 0.22, paint: 1, light: lightDir })));
   root.add(new THREE.Mesh(beanGeo(jt, DIM.inkTorso, style.width ?? 1, toCam), inkMat(INK, THREE.BackSide)));
 
-  // 2. White bean head sphere (or purple/red anger faceColor!) + ink shell + auto back-view anti-moonwalk + 3D lathed hat!
+  // 2. Hand-drawn slightly imperfect Rick-style pillow/bean head (seeded organic wobble — NOT a perfect circle or oval!)
   const headG = new THREE.Group(); headG.position.copy(head);
   if (pose.headScale && pose.headScale !== 1) headG.scale.setScalar(pose.headScale);
-  const hGeo = new THREE.SphereGeometry(DIM.headR, 28, 20); hGeo.scale(1, DIM.headH, 0.96);
+  const hs = style.headShape ?? 'bean';
+  const [hw, hh, hd] = hs === 'square' ? [1.20, 0.85, 0.72] : hs === 'big' ? [1.24, 0.94, 0.78] : [1.14, 0.86, 0.72];
+  const hSeed = style.headSeed ?? ((style.kind || 'bean').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) * 0.17 + (style.width ?? 1) * 2.3);
+  const hGeo = new THREE.SphereGeometry(DIM.headR, 32, 24);
+  {
+    const pa = hGeo.attributes.position;
+    for (let i = 0; i < pa.count; i++) {
+      let x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
+      const ang = Math.atan2(y, x);
+      const ny = y / DIM.headR;
+      // Subtle organic pencil wobble (low-order smooth harmonics -> zero spiky pinches!)
+      const wob = 1.0
+        + 0.036 * Math.sin(ang * 2 + hSeed)
+        + 0.026 * Math.cos(ang * 3 - hSeed * 1.3)
+        + 0.016 * Math.sin(ang * 4 + hSeed * 0.8);
+      // Slight jaw/chin flatten & gentle cheek asymmetry matching hand-drawn Rick heads
+      const chinFlat = ny < -0.35 ? 1.0 - 0.08 * ((-ny - 0.35) / 0.65) : 1.0;
+      const cheekBias = 1.0 + 0.03 * Math.sin(hSeed) * Math.max(0, 1.0 - Math.abs(ny));
+      x *= wob * cheekBias;
+      y *= wob * chinFlat;
+      pa.setXYZ(i, x, y, z);
+    }
+    hGeo.computeVertexNormals();
+  }
+  hGeo.scale(hw, hh, hd);
   headG.add(new THREE.Mesh(hGeo, paintMat({ color: pose.faceColor ?? '#FDF8F5', shade: pose.faceColor ? [0.76, 0.68, 0.80] : [0.85, 0.83, 0.92], bright: 0.02, rim: 0.05, sheen: 0, paint: 1, light: lightDir })));
-  headG.add(new THREE.Mesh(hGeo.clone().scale(1.11, 1.11, 1.11), inkMat(INK, THREE.BackSide)));
+  headG.add(new THREE.Mesh(hGeo.clone().scale(1.09, 1.11, 1.10), inkMat(INK, THREE.BackSide)));
   const toCamXZ = new THREE.Vector2(toCam.x, toCam.z).normalize();
   const frontXZ = new THREE.Vector2(front.x, front.z).normalize();
   const isBackView = pose.backView === true || (!pose.keepFace && frontXZ.dot(toCamXZ) < -0.35);
   if (!isBackView) {
-    const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.84), new THREE.MeshBasicMaterial({ map: makeFaceTex(pose.face), transparent: true, depthWrite: false }));
-    facePlane.position.set(0, 0, 0.50);
+    const facePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.78), new THREE.MeshBasicMaterial({ map: makeFaceTex(pose.face), transparent: true, depthWrite: false }));
+    facePlane.position.set(0, 0, DIM.headR * hd + 0.02);
     const fHolder = new THREE.Group(); fHolder.lookAt(new THREE.Vector3(...camPos).divideScalar(scaleD).sub(head));
     fHolder.add(facePlane); headG.add(fHolder);
   }
   if (style.hat && style.hat.t !== 'none') {
     const hat = make3DHat(style.hat, lightDir);
+    hat.scale.set(hw * 0.97, hh * 1.06, hd * 1.08);
+    hat.position.y -= 0.03;
     hat.rotation.y = (!isBackView && Math.abs(turn) > Math.PI * 0.6) ? 0 : turn * 0.45;
     headG.add(hat);
   }

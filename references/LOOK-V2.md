@@ -1,6 +1,8 @@
-# Look v2: cinematic world
+# Look v2: cinematic 3D world
 
-The bar: a cinematic 3D story short (stormy coast, steam trains) of the kind that does well on Reels and Shorts. Not "like it" but better. Visual first; the voice comes last.
+> **pks-clips override:** Characters use **`engine/kit/winklore/ik_bean.js`** (wide squashed pillow/bean heads `1.14 × 0.86 × 0.72`, NOT round spheres and NOT legacy flat-2D halftone cards!). See [`references/STYLE.md`](STYLE.md) and [`docs/heroes.jpg`](../docs/heroes.jpg).
+
+The bar: a cinematic 3D story short (canyon railroad, ancient fort, prison, office) of the kind that does well on Reels and Shorts. Not "like it" but better. Visual first; the voice comes last.
 
 ## What a strong story short does (measured)
 - **Format.** 720x1280, 30 fps, 23 shots in 63 s, so the average shot is 2.7 s.
@@ -24,8 +26,7 @@ The bar: a cinematic 3D story short (stormy coast, steam trains) of the kind tha
   - Low (knee height) and wide.
   - Tracking alongside the moving hero object, with heavy motion blur on the ground and on foreground grass.
   - Foreground objects blurred by depth of field. Big objects cropped by the frame.
-- **Characters.** 2D cards: flat, with a dark outline, painted soft shading on the head and cap, and costume texture (pinstripes).
-  - They sit inside the machines (cab, boat). They are small compared to the world, except in close-ups.
+- **Characters.** `ik_bean.js` wide bean/oval white heads (`1.14×0.86×0.72`), bold plum ink `#321D26`, cylinder-wrapped outfits, eye-clear 3D lathed hats (`<= 0.43π`), 2-bone IK limbs. Seated cleanly inside vehicles/booths (waist tucked behind rim).
 - **The explaining device, in its own shape** (`kit/seethru.js`, `kit/ground.js`). The shell of the thing turns to glass as a bright edge runs over it, and the real insides work: wheels turn, notes run, a pilot sits. The insides are coloured, the shell stays pale. Big parts, few of them, each with its own colour.
 - **The explaining device, as a box.** A holographic glass box inside the world fills with water, with a big number beside it ("1.4 t" → "6.0 t"). The data lives in the 3D world, not on a card.
 - **Captions.** One or two words, white, bold, with a shadow, in the lower third.

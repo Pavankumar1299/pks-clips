@@ -6,7 +6,7 @@ description: Make vertical 9:16 animated story & explainer shorts (Reels / Short
 # pks-clips
 
 **Default character system (LOCKED):** **`engine/kit/winklore/ik_bean.js`** is the **single default character renderer** for all new videos in every chat:
-- 3D swept bean torso with cylinder-wrapped painted outfits (`hoodie`, `suit`, `apron`, `vest`, `tunic`, `scarf_sweater`, `overalls`, `coat`, `stripes`) and varied body builds (`style.width`, `scaleD`);
+- 3D swept bean torso with cylinder-wrapped painted outfits (`hoodie`, `suit`, `apron`, `vest`, `tunic`, `scarf_sweater`, `overalls`, `coat`, `stripes`) and varied body builds (`style.width`, `scaleD`) and **wide squashed Rick-style pillow/bean heads** (`headShape: 'bean'` = `1.14×0.86×0.72`, `'square'`, `'big'` — **never puffy round spheres!**);
 - 2-bone IK stick limbs with automatic anti-X-leg hip-lane guards, `floorY` clamping, auto back-view anti-moonwalking, and `attachProp()` 0-px prop attachment;
 - 3D lathed painted hats/hair (`tophat`, `chef`, `cap`, `bun`, `pompadour`, `bowler`, `straw`, `beanie`) raised above eyes (`<= 0.43π`), plus `glasses`, `mustache`, 4-step purple/red anger (`faceColor`, `headScale: 1.08`, `mouth: 'grit'`), `walkPose3D()`, `gulpPose()`, `photoPose()`, `snapHold()`, `checkNoMoonwalk()`, and `assertClearOfBoxes()`.
 
@@ -57,8 +57,7 @@ description: Make vertical 9:16 animated story & explainer shorts (Reels / Short
 | `audio/mix.py` | Final mix at fixed levels like cartoon-3d-short: voice -15 LUFS, music -26 (a background bed, 3 dB dip under the voice), SFX -28. Music is never normalised up on its own. |
 | `scripts/check.py` | **One command before showing anything:** `python3 scripts/check.py SCENE_DIR [--video final.mp4] [--ref reference.mp4]`. Text on faces, safe zone, text size and reading time, heads cut or hidden, spoken numbers vs screen, holds over 2 s, motion and cut rate next to a reference, sound level; makes `check.jpg` (and a fast `draft.mp4` when no video is given). |
 | `scripts/sheet.py`, `compare.py`, `frozen.py` | The parts of it on their own: contact sheet; side by side with a reference video; holds and motion. |
-| `scenes/payday/` | Film 1 (night, money): wallet → winged bills fly out of the window → calendar crosses → sad hero, moth on head. |
-| `scenes/honey/` | Film 2 (day, science): old honey pot → glowing honey drip → germs dry out → "STILL GOOD!". **Copy this as the template.** |
+| `scenes/payday/`, `scenes/honey/`, `scenes/moonroad/` | *Legacy upstream examples (archived — do NOT copy their old flat-2D halftone look or reuse their characters).* |
 | `scenes/spill/` | Film 5 (36.7 s, voice, storm → day → year 3000): how a container of toy bricks fell into the sea. Built with the whole pipeline, so it shows every new piece: `act`, `walkTo`, the voice-driven mouth, `Sea.storm/wall`, hundreds of instanced bricks. |
 | `references/STYLE.md` | Look values, palette, camera and depth rules, every trap already hit. |
 | `references/frames/` | Approved frames to compare new work against. |
